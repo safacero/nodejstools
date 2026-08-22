@@ -34,7 +34,7 @@ namespace TestAdapter.Tests
 
         private static void AssertDiagnostic(Tuple<TestMessageLevel, string> message, string packageName)
         {
-            Assert.AreEqual(TestMessageLevel.Error, message.Item1);
+            Assert.AreEqual(TestMessageLevel.Warning, message.Item1);
             StringAssert.Contains(message.Item2, $"\"{packageName}\"");
             StringAssert.Contains(message.Item2, "Solution Explorer");
             StringAssert.Contains(message.Item2, $"npm install {packageName} --save-dev");

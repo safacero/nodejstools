@@ -53,7 +53,7 @@ namespace Microsoft.NodejsTools.TestAdapter.TestFrameworks
                     foreach (var packageName in missingPackages)
                     {
                         logger.SendMessage(
-                            TestMessageLevel.Error,
+                            TestMessageLevel.Warning,
                             $"Failed to find \"{packageName}\" package. Install it locally using the npm manager in Solution Explorer or run \"npm install {packageName} --save-dev\" in the project directory.");
                     }
 
