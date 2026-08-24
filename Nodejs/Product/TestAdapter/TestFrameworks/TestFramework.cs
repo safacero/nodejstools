@@ -42,6 +42,25 @@ namespace Microsoft.NodejsTools.TestAdapter.TestFrameworks
             IMessageLogger logger,
             string projectRoot)
         {
+            if (string.Equals(this.Name, "Jest", StringComparison.OrdinalIgnoreCase))
+            {
+                var missingPackages = new[] { "jest", "jest-editor-support" }
+                    .Where(packageName => !Directory.Exists(Path.Combine(projectRoot, "node_modules", packageName)))
+                    .ToArray();
+
+                if (missingPackages.Length > 0)
+                {
+                    foreach (var packageName in missingPackages)
+                    {
+                        logger.SendMessage(
+                            TestMessageLevel.Warning,
+                            $"Failed to find \"{packageName}\" package. Install it locally using the npm manager in Solution Explorer or run \"npm install {packageName} --save-dev\" in the project directory.");
+                    }
+
+                    return Enumerable.Empty<NodejsTestInfo>();
+                }
+            }
+
             var testInfo = string.Empty;
             var discoverResultFile = Path.GetTempFileName();
 
